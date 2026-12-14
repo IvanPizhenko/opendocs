@@ -1,0 +1,8 @@
+architecture: armv7l
+creation_date: @@CREATION_DATE@@
+properties:
+  architecture: armv7l
+  description: Raspberry Pi OS Bookworm 32-bit
+  os: raspbian
+  release: bookworm
+x-import-alias: rpios-bookworm-32

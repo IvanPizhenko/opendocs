@@ -1,0 +1,12 @@
+import-image.tar.gz
+*.gpg
+meta.tar
+meta.tar.*
+rootfs.tar
+rootfs.tar.*
+rootfs/
+meta/
+fix-meta/
+_archive/
+build/
+build-*/

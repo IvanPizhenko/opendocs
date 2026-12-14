@@ -1,0 +1,8 @@
+architecture: arm64
+creation_date: @@CREATION_DATE@@
+properties:
+  architecture: arm64
+  description: Raspberry Pi OS Bookworm 64-bit
+  os: debian
+  release: bookworm
+x-import-alias: rpios-bookworm-64

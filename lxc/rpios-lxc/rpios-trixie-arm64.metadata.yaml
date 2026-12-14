@@ -1,0 +1,8 @@
+architecture: arm64
+creation_date: @@CREATION_DATE@@
+properties:
+  architecture: arm64
+  description: Raspberry Pi OS Trixie 64-bit
+  os: debian
+  release: trixie
+x-import-alias: rpios-trixie-64

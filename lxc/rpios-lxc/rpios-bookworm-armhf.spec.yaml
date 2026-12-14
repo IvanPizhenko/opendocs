@@ -1,0 +1,97 @@
+image:
+  distribution: raspbian
+  release: bookworm
+  architecture: armhf
+  description: Raspberry Pi OS Bookworm (32-bit)
+
+source:
+  downloader: debootstrap
+  url: http://raspbian.raspberrypi.com/raspbian
+  keyserver: hkps://keyserver.ubuntu.com
+  keys:
+    - 0x9165938D90FDDD2E
+
+targets:
+  lxc:
+    create_message: |
+      This is a Raspberry Pi OS Bookworm (armhf) container.
+    config:
+      - type: all
+        before: 5
+        content: |-
+          lxc.include = LXC_TEMPLATE_CONFIG/debian.common.conf
+          lxc.arch = armv7l
+      - type: user
+        before: 5
+        content: |-
+          lxc.include = LXC_TEMPLATE_CONFIG/debian.userns.conf
+          lxc.arch = armv7l
+
+files:
+  - path: /usr/share/keyrings/raspberrypi-archive-keyring.gpg
+    generator: copy
+    source: raspberrypi-archive-keyring.gpg
+
+  - path: /etc/apt/sources.list.d/raspi.list
+    generator: dump
+    content: |
+      deb [signed-by=/usr/share/keyrings/raspberrypi-archive-keyring.gpg] http://archive.raspberrypi.com/debian/ bookworm main
+
+  - path: /etc/systemd/network/10-eth0.network
+    generator: dump
+    content: |
+      [Match]
+      Name=eth0
+
+      [Network]
+      DHCP=ipv4
+
+      [DHCPv4]
+      UseDNS=yes
+      UseRoutes=yes
+
+packages:
+  manager: apt
+  update: true
+  cleanup: true
+  sets:
+    - packages:
+        - systemd
+        - systemd-resolved
+        - systemd-sysv
+        - udev
+        - dbus
+        - iproute2
+        - iputils-ping
+        - isc-dhcp-client
+        - openssh-client
+        - ca-certificates
+        - nano
+        - sudo
+        - curl
+      action: install
+
+actions:
+  - trigger: post-packages
+    action: |-
+      #!/bin/sh
+      set -e
+
+      rm -f /etc/hostname
+      : > /etc/machine-id
+
+      if mountpoint -q /etc/resolv.conf; then
+        umount /etc/resolv.conf
+      fi
+      ln -sfn /run/systemd/resolve/stub-resolv.conf /etc/resolv.conf
+
+      systemctl enable systemd-networkd.service
+      systemctl enable systemd-resolved.service
+
+  - trigger: post-files
+    action: |-
+      #!/bin/sh
+      set -e
+      apt-get update
+      DEBIAN_FRONTEND=noninteractive apt-get install -y raspberrypi-archive-keyring
+      rm -rf /var/lib/apt/lists/*

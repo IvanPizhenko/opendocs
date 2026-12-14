@@ -1,0 +1,8 @@
+architecture: armv7l
+creation_date: @@CREATION_DATE@@
+properties:
+  architecture: armv7l
+  description: Raspberry Pi OS Trixie 32-bit
+  os: raspbian
+  release: trixie
+x-import-alias: rpios-trixie-32
