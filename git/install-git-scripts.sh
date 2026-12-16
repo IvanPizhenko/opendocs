@@ -11,7 +11,7 @@ tdir=/usr/local/bin
 echo "Creating $tdir directory"
 install -d "$tdir"
 
-for f in gitwip gitwip2 gitfix gitfix2; do
+for f in gitwip lgwip gitfix lgfix; do
     echo "Installing $f into $tdir"
     install "$f" "$tdir"
 done
