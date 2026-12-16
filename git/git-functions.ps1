@@ -10,7 +10,7 @@ function gitwip
 	Write-Output "Operation completed."
 }
 
-function gitwip2
+function lgwip
 {
 	git status
 	git add -u
@@ -33,7 +33,7 @@ function gitfix
 	Write-Output "Operation completed."
 }
 
-function gitfix2
+function lgfix
 {
 	git status
 	git add -u
