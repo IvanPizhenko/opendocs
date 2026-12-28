@@ -28,14 +28,24 @@ git config --global alias.lo log
 git config --global alias.lg log
 git config --global alias.rb rebase
 git config --global alias.rbi 'rebase -i'
+# "format-patch" group
 git config --global alias.fp format-patch
 git config --global alias.fp1 'format-patch HEAD~1'
-git config --global alias.fp format-patch
-git config --global alias.fp format-patch
-git config --global alias.fp format-patch
-git config --global alias.fp format-patch
-git config --global alias.fp format-patch
-git config --global alias.fp format-patch
+git config --global alias.fp2 'format-patch HEAD~2'
+git config --global alias.fp3 'format-patch HEAD~3'
+git config --global alias.fp4 'format-patch HEAD~4'
+git config --global alias.fp5 'format-patch HEAD~5'
+git config --global alias.fp6 'format-patch HEAD~6'
+git config --global alias.fp7 'format-patch HEAD~7'
+git config --global alias.fp8 'format-patch HEAD~8'
+git config --global alias.fp9 'format-patch HEAD~9'
+git config --global alias.fp10 'format-patch HEAD~10'
+git config --global alias.fp11 'format-patch HEAD~11'
+git config --global alias.fp12 'format-patch HEAD~12'
+git config --global alias.fp13 'format-patch HEAD~13'
+git config --global alias.fp14 'format-patch HEAD~14'
+git config --global alias.fp15 'format-patch HEAD~15'
+git config --global alias.fp16 'format-patch HEAD~16'
 # end
 
 # to list git aliases
