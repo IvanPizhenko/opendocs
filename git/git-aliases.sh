@@ -28,6 +28,14 @@ git config --global alias.lo log
 git config --global alias.lg log
 git config --global alias.rb rebase
 git config --global alias.rbi 'rebase -i'
+git config --global alias.fp format-patch
+git config --global alias.fp1 'format-patch HEAD~1'
+git config --global alias.fp format-patch
+git config --global alias.fp format-patch
+git config --global alias.fp format-patch
+git config --global alias.fp format-patch
+git config --global alias.fp format-patch
+git config --global alias.fp format-patch
 # end
 
 # to list git aliases
